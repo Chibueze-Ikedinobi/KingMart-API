@@ -78,3 +78,57 @@ See [verification notes](docs/verification.md) for checks run while preparing th
 
 See the [KingMart API development timeline](docs/development-history.md)
 for historical development milestones and subsequent improvements.
+
+<!-- KINGMART-ENGINEERING-START -->
+
+## Engineering Challenges, Troubleshooting and Lessons Learned
+
+### API Development and Validation
+
+#### Engineering challenge
+
+The application needed to support structured JSON requests,
+retain compatibility with legacy order requests and provide
+consistent responses for invalid inputs and application errors.
+
+#### Technical approach
+
+I validated application behaviour using automated integration
+tests, HTTP requests and SQLite-backed order storage.
+
+Testing covered endpoint behaviour, input validation,
+database operations and catalogue-only functionality.
+
+#### Result
+
+All 26 automated API integration tests passed in Ubuntu WSL.
+
+#### Lessons learned
+
+- Successful HTTP responses alone do not establish reliability.
+- Invalid input and database failure scenarios require testing.
+- Parameterised queries improve database query safety.
+- Application health and business functionality must be
+  validated independently.
+
+### GitHub Repository Publishing
+
+#### Problem
+
+The initial attempt to push the standalone API repository
+returned a repository-not-found error.
+
+#### Result
+
+The standalone repository was subsequently established
+and the application and testing evidence were published.
+
+#### Lessons learned
+
+- A configured Git remote does not create a repository.
+- Verify repository existence and authentication before pushing.
+- Maintain implementation and validation evidence in Git.
+
+[Read the complete KingMart engineering case studies](https://github.com/Chibueze-Ikedinobi/Kingmart/blob/main/docs/engineering-challenges.md).
+
+<!-- KINGMART-ENGINEERING-END -->
