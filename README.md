@@ -73,3 +73,8 @@ The existing integration suite covers concurrency, persistence, invalid framing,
 ## Portfolio evidence
 
 See [verification notes](docs/verification.md) for checks run while preparing this split. When running your own test, record Python version, command, result and any fix you made. The API is not authenticated, rate-limited or designed for public production use.
+
+## Development History
+
+See the [KingMart API development timeline](docs/development-history.md)
+for historical development milestones and subsequent improvements.
