@@ -1,0 +1,87 @@
+openapi: 3.0.3
+info:
+  title: KingMart local API
+  version: v1
+  description: Synthetic retail catalogue and orders. Catalogue-only mode disables order routes.
+servers:
+  - url: http://127.0.0.1:8080
+paths:
+  /health:
+    get:
+      responses:
+        '200':
+          description: Healthy application
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, version]
+                properties:
+                  ok: {type: boolean}
+                  version: {type: string}
+        '503': {description: Simulated health failure}
+  /products:
+    get:
+      responses:
+        '200':
+          description: Product names mapped to prices in US cents
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {type: integer}
+  /orders:
+    get:
+      responses:
+        '200':
+          description: Order rows as [id, product name] pairs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: array
+                  minItems: 2
+                  maxItems: 2
+                  items:
+                    oneOf:
+                      - {type: integer}
+                      - {type: string}
+        '404': {description: Disabled in catalogue-only mode}
+        '503': {description: Database unavailable}
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [item]
+              properties:
+                item: {type: string, enum: [Notebook, Backpack, Pen]}
+          text/plain:
+            schema: {type: string, enum: [Notebook, Backpack, Pen]}
+      responses:
+        '201':
+          description: Order created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id]
+                properties:
+                  id: {type: integer}
+        '400': {description: Invalid body or unknown item}
+        '404': {description: Disabled in catalogue-only mode}
+        '408': {description: Body read timeout}
+        '413': {description: Body exceeds 1024 bytes}
+        '415': {description: Unsupported media type}
+        '503': {description: Database unavailable}
+  /metrics:
+    get:
+      responses:
+        '200':
+          description: Prometheus exposition of request and error counters
+          content:
+            text/plain:
+              schema: {type: string}

@@ -1,0 +1,2 @@
+PASS: KingMart smoke checks (orders enabled)
+PASS: KingMart smoke checks (catalogue-only)
